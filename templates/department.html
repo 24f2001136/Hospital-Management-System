@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of {{ department.name }}</title>
+    <link rel="stylesheet" href="../static/department.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <h2 class="title">Department of {{ department.name }}</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('patient_history') }}">History</a>
+            <a href="{{ url_for('logout') }}">logout</a>
+        </div>
+    </header>
+
+    <section class="overview">
+        <h3>Overview</h3>
+        <p>{{ department.description }}</p>
+    </section>
+
+    <section class="doctors-list">
+        <h3>Doctors' list</h3>
+
+        {% if doctors %}
+            {% for doc in doctors %}
+            <div class="doctor-card">
+                <span class="doc-name">{{ doc.name }}</span>
+
+                <a class="btn" href="{{ url_for('check_availability', doctor_id=doc.id) }}">
+                    check availability
+                </a>
+
+                <a class="btn" href="{{ url_for('view_doctor_details', doctor_id=doc.id) }}">
+                    view details
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No doctors found in this department.</p>
+        {% endif %}
+    </section>
+
+</body>
+</html>

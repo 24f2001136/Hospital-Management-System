@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Patient History</title>
+    <link rel="stylesheet" href="../static/update_patient_his.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <h2 class="title">Update Patient History</h2>
+        <p class="subtitle">
+            Patient Name: {{ patient.name }} <br>
+            Department: {{ patient.department }}
+        </p>
+
+        <div class="form-box">
+            <form method="POST" action="{{ url_for('update_patient_history', patient_id=patient.id) }}">
+
+                <div class="row">
+                    <div class="input-group half">
+                        <label>Visit Type</label>
+                        <input type="text" name="visit_type" placeholder="Enter visit type">
+                    </div>
+
+                    <div class="input-group half">
+                        <label>Test Done</label>
+                        <input type="text" name="test_done" placeholder="Enter tests done">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group two-third">
+                        <label>Diagnosis</label>
+                        <input type="text" name="diagnosis" placeholder="Enter diagnosis details">
+                    </div>
+
+                    <div class="input-group one-third">
+                        <label>Medicines</label>
+                        <textarea name="medicines" rows="5" placeholder="Medicine 1   1-0-1&#10;Medicine 2   0-1-1&#10;Medicine 3   1-0-0"></textarea>
+                    </div>
+                </div>
+
+                <div class="input-group full">
+                    <label>Prescription</label>
+                    <input type="text" name="prescription" placeholder="Enter prescription">
+                </div>
+
+                
+
+                <button type="submit" class="btn-save">Save</button>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

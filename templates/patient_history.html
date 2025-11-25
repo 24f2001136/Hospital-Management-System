@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='patient_history.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h2>Appointment History</h2>
+            <a href="{{ url_for('patient_desh', patient_id=patient.id) }}" class="back-btn">Back</a>
+        </div>
+
+        <div class="info">
+            <p><strong>Patient Username:</strong> {{ patient.username }}</p>
+        </div>
+
+        {% if appointments %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Doctor Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ appointment.doctor.username if appointment.doctor else 'Not Assigned' }}</td>
+                    <td>{{ appointment.department.name if appointment.department else 'Not Assigned' }}</td>
+                    <td>{{ appointment.date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ appointment.time }}</td>
+                    <td>{{ appointment.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <p>No past appointments found</p>
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

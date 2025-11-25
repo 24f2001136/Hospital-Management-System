@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_desh.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Admin Dashboard</h1>
+
+        <!-- Statistics Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Doctors</h3>
+                <p class="stat-number">{{ doctors|length }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <p class="stat-number">{{ patients|length }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Appointments</h3>
+                <p class="stat-number">{{ appointments|length }}</p>
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <span class="welcome-text">Welcome Admin</span>
+            <div class="action-buttons">
+                <a href="{{ url_for('add_department') }}" class="create-btn">Add Department</a>
+                <a href="{{ url_for('admin_add_doctor') }}" class="create-btn">Add Doctor</a>  <!-- Updated this line -->
+                <a href="{{ url_for('admin_search') }}" class="create-btn">Search</a>
+                <a href="{{ url_for('view_all_appointments') }}" class="create-btn">All Appointments</a>
+                <a href="{{ url_for('admin_logout') }}" class="create-btn">Logout</a>
+                <a href="{{ url_for('index') }}" class="back-btn">Back Home</a>
+            </div>
+        </div>
+
+        <!-- Rest of your HTML remains the same -->
+        <!-- Search Section -->
+        <section class="section-box">
+            <h2>Search</h2>
+            <form method="GET" action="{{ url_for('admin_search') }}" class="search-form">
+                <input type="text" name="query" placeholder="Search for doctors or patients..." value="{{ search_query or '' }}">
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </section>
+
+        <!-- Display Search Results if available -->
+        {% if search_results %}
+        <section class="section-box">
+            <h2>Search Results</h2>
+            <div class="list-container">
+                {% for result in search_results %}
+                <div class="list-item">
+                    <span class="name">{{ result.username }}</span>
+                    <span class="type">{{ result.type }}</span>
+                    {% if result.type == 'Doctor' %}
+                    <span class="specialization">{{ result.specialization }}</span>
+                    {% endif %}
+                    <div class="actions">
+                        <a href="{{ url_for('edit_doctor', doctor_id=result.id) if result.type == 'Doctor' else url_for('edit_patient', patient_id=result.id) }}" 
+                           class="edit-btn">Edit</a>
+                        <form method="POST" 
+                              action="{{ url_for('delete_doctor', doctor_id=result.id) if result.type == 'Doctor' else url_for('delete_patient', patient_id=result.id) }}" 
+                              style="display:inline;">
+                            <button type="submit" class="delete" onclick="return confirm('Delete this {{ result.type.lower() }}?')">Delete</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Registered Doctors Section -->
+        <section class="section-box">
+            <h2>Registered Doctors</h2>
+            <div class="list-container">
+                {% if doctors %}
+                    {% for doctor in doctors %}
+                    <div class="list-item">
+                        <span class="name">Dr. {{ doctor.username }}</span>
+                        <span class="specialization">{{ doctor.specialization }}</span>
+                        <div class="actions">
+                            <a href="{{ url_for('edit_doctor', doctor_id=doctor.id) }}" class="edit-btn">Edit</a>
+                            <form method="POST" action="{{ url_for('delete_doctor', doctor_id=doctor.id) }}" style="display:inline;">
+                                <button type="submit" class="delete" onclick="return confirm('Delete this doctor?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No doctors registered</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Registered Patients Section -->
+        <section class="section-box">
+            <h2>Registered Patients</h2>
+            <div class="list-container">
+                {% if patients %}
+                    {% for patient in patients %}
+                    <div class="list-item">
+                        <span class="name">{{ patient.username }}</span>
+                        <div class="actions">
+                            <a href="{{ url_for('edit_patient', patient_id=patient.id) }}" class="edit-btn">Edit</a>
+                            <form method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" style="display:inline;">
+                                <button type="submit" class="delete" onclick="return confirm('Delete this patient?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No patients registered</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Departments Section -->
+        <section class="section-box">
+            <h2>Departments</h2>
+            <div class="list-container">
+                {% if departments %}
+                    {% for dept in departments %}
+                    <div class="list-item">
+                        <span class="name">{{ dept.name }}</span>
+                        <span class="description">{{ dept.description }}</span>
+                        <div class="actions">
+                            <form method="POST" action="{{ url_for('delete_department', dept_id=dept.id) }}" style="display:inline;">
+                                <button type="submit" class="delete" onclick="return confirm('Delete this department?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No departments available</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Upcoming Appointments Section -->
+        <section class="section-box">
+            <h2>Upcoming Appointments</h2>
+            {% if appointments %}
+                <table class="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Sr No.</th>
+                            <th>Patient Name</th>
+                            <th>Doctor Name</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in appointments %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ appt.patient.username if appt.patient else 'N/A' }}</td>
+                            <td>{{ appt.doctor.username if appt.doctor else 'N/A' }}</td>
+                            <td>{{ appt.department.name if appt.department else 'N/A' }}</td>
+                            <td>{{ appt.date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ appt.time }}</td>
+                            <td>{{ appt.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No upcoming appointments</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_doctor.css') }}">
+</head>
+
+<body class="body">
+    <div class="container">
+        <h2 class="page-title">Add a new Doctor</h2>
+
+        <div class="form-box">
+           
+            <form method="POST" action="{{ url_for('admin_add_doctor') }}">
+
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="specialization">Specialization</label>
+                    <input type="text" id="specialization" name="specialization" placeholder="Enter specialization" required>
+                </div>
+                <div class="input-group">
+                    <label for="experience">Experience (years)</label>
+                    <input type="number" id="experience" name="experience" placeholder="Enter years of experience">
+                </div>
+
+                
+
+                <button type="submit" class="btn-create">Create Doctor</button>
+            </form>
+            
+            <div style="text-align:center; margin-top: 20px;">
+                <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

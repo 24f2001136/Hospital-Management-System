@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Department</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='doc_login.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-box">
+            <h2>Add Department</h2>
+            <form method="POST" action="{{ url_for('add_department') }}">
+                <div class="form-group">
+                    <label for="name">Department Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g., Cardiology" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="Enter department description" rows="4" required></textarea>
+                </div>
+                <div class="button-container">
+                    <button type="submit">Add Department</button>
+                </div>
+            </form>
+            <div style="text-align:center; margin-top: 20px;">
+                <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

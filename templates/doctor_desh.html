@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='doctor_desh.css') }}">
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>Welcome Dr. {{ doctor.username }}</h1>
+            <div class="header-links">
+                <a href="{{ url_for('doctor_availability', doctor_id=doctor.id) }}">Provide Availability</a>
+                <span>|</span>
+                <a href="{{ url_for('doc_logout') }}">Logout</a>
+            </div>
+        </div>
+
+       
+        <section class="section">
+            <h2>Upcoming Appointments</h2>
+            {% if appointments %}
+                <table class="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Sr No.</th>
+                            <th>Patient Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ appointment.patient.username if appointment.patient else 'N/A' }}</td>
+                            <td>{{ appointment.date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ appointment.time }}</td>
+                            <td>{{ appointment.department.name if appointment.department else 'N/A' }}</td>
+                            <td>{{ appointment.status }}</td>
+                            <td class="actions">
+                                <a href="{{ url_for('update_treatment', appointment_id=appointment.id) }}" class="btn btn-update">Update</a>
+                                <form method="POST" action="{{ url_for('mark_appointment_complete', appointment_id=appointment.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-complete" onclick="return confirm('Mark as complete?')">Complete</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('cancel_doctor_appointment', appointment_id=appointment.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-cancel" onclick="return confirm('Cancel appointment?')">Cancel</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div style="text-align: center; padding: 20px;">
+                    <p>No upcoming appointments</p>
+                </div>
+            {% endif %}
+        </section>
+
+        
+        <section class="section">
+            <h2>Assigned Patients</h2>
+            {% if patients %}
+                <div class="patients-list">
+                    {% for patient in patients %}
+                    <div class="patient-card">
+                        <div class="patient-name">{{ patient.username }}</div>
+                        <a href="{{ url_for('patient_treatment_history', patient_id=patient.id) }}" class="btn btn-view">View History</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="text-align: center; padding: 20px;">No assigned patients</p>
+            {% endif %}
+        </section>
+
+        
+        <section class="section">
+            <div class="availability-section">
+                <h2>Manage Availability</h2>
+                
+                <a href="{{ url_for('doctor_availability', doctor_id=doctor.id) }}" class="btn btn-availability">Provide Availability</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

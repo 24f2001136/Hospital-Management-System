@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Appointments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_desh.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>All Appointments</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">Back to Dashboard</a>
+        
+        {% if appointments %}
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Patient Name</th>
+                        <th>Doctor Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ appt.patient.username if appt.patient else 'N/A' }}</td>
+                        <td>{{ appt.doctor.username if appt.doctor else 'N/A' }}</td>
+                        <td>{{ appt.department.name if appt.department else 'N/A' }}</td>
+                        <td>{{ appt.date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ appt.time }}</td>
+                        <td>{{ appt.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No appointments found</p>
+        {% endif %}
+    </div>
+</body>
+</html>

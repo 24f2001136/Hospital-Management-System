@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provide Availability</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='doc_login.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-box">
+            <h2>Provide Your Availability</h2>
+            <p>Set your availability for the next 7 days</p>
+
+            <form method="POST" action="{{ url_for('doctor_availability', doctor_id=doctor.id) }}"></form>
+                <div class="form-group">
+                    <label for="day1">Day 1</label>
+                    <input type="date" id="day1" name="day1" required>
+                    <label>From Time:</label>
+                    <input type="time" name="time1_from" required>
+                    <label>To Time:</label>
+                    <input type="time" name="time1_to" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="day2">Day 2</label>
+                    <input type="date" id="day2" name="day2">
+                    <label>From Time:</label>
+                    <input type="time" name="time2_from">
+                    <label>To Time:</label>
+                    <input type="time" name="time2_to">
+                </div>
+
+                <div class="form-group">
+                    <label for="day3">Day 3</label>
+                    <input type="date" id="day3" name="day3">
+                    <label>From Time:</label>
+                    <input type="time" name="time3_from">
+                    <label>To Time:</label>
+                    <input type="time" name="time3_to">
+                </div>
+
+                <div class="form-group">
+                    <label for="day4">Day 4</label>
+                    <input type="date" id="day4" name="day4">
+                    <label>From Time:</label>
+                    <input type="time" name="time4_from">
+                    <label>To Time:</label>
+                    <input type="time" name="time4_to">
+                </div>
+
+                <div class="form-group">
+                    <label for="day5">Day 5</label>
+                    <input type="date" id="day5" name="day5">
+                    <label>From Time:</label>
+                    <input type="time" name="time5_from">
+                    <label>To Time:</label>
+                    <input type="time" name="time5_to">
+                </div>
+
+                <div class="form-group">
+                    <label for="day6">Day 6</label>
+                    <input type="date" id="day6" name="day6">
+                    <label>From Time:</label>
+                    <input type="time" name="time6_from">
+                    <label>To Time:</label>
+                    <input type="time" name="time6_to">
+                </div>
+
+                <div class="form-group">
+                    <label for="day7">Day 7</label>
+                    <input type="date" id="day7" name="day7">
+                    <label>From Time:</label>
+                    <input type="time" name="time7_from">
+                    <label>To Time:</label>
+                    <input type="time" name="time7_to">
+                </div>
+
+                <div class="button-container">
+                    <button type="submit">Save Availability</button>
+                </div>
+            </form>
+
+            <div style="text-align:center; margin-top: 20px;">
+                <a href="{{ url_for('doctor_dashboard', doctor_id=session.get('doctor_id')) }}">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

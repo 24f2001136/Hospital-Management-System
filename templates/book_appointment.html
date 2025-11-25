@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='book_appointment.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Book an Appointment</h1>
+            <p>Schedule your visit with our healthcare professionals</p>
+        </div>
+
+        {% if message %}
+            <div class="success-message">{{ message }}</div>
+        {% endif %}
+
+    
+        <form method="POST" action="{{ url_for('book_appointment', dept_id=department.id, patient_id=patient.id) }}">
+
+            
+            
+            <div class="department-info">
+                <h4>Selected Department</h4>
+                <p><strong>{{ department.name }}</strong></p>
+                <p>{{ department.description }}</p>
+            </div>
+
+           
+            <div class="form-section">
+                <h3>Select a Doctor</h3>
+                <div class="form-group">
+                    <label for="doctor_id">Choose Doctor <span style="color: #e74c3c;">*</span></label>
+                    <select id="doctor_id" name="doctor_id" required>
+                        <option value="">-- Select a Doctor --</option>
+                        {% if doctors %}
+                            {% for doctor in doctors %}
+                            <option value="{{ doctor.id }}">Dr. {{ doctor.username }} - {{ doctor.specialization }}</option>
+                            {% endfor %}
+                        {% else %}
+                            <option value="" disabled>No doctors available</option>
+                        {% endif %}
+                    </select>
+                </div>
+            </div>
+
+            
+            <div class="form-section">
+                <h3>Select Date & Time</h3>
+                
+                <div class="form-group">
+                    <label for="date">Appointment Date <span style="color: #e74c3c;">*</span></label>
+                    <input type="date" id="date" name="date" required min="{{ today }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Appointment Time <span style="color: #e74c3c;">*</span></label>
+                    <input type="time" id="time" name="time" required min="09:00" max="17:00">
+                    
+                </div>
+            </div>
+
+           
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Book Appointment</button>
+                <button type="button" class="btn-cancel" onclick="window.history.back()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

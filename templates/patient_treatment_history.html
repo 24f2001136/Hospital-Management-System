@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Treatment History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='patient_treatment_history.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-box">
+            <h2>Treatment History - {{ patient.username }}</h2>
+
+            {% if appointments %}
+                <table class="history-table" style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                    <thead>
+                        <tr style="background-color: #f0f0f0;">
+                            <th style="border: 1px solid #ddd; padding: 10px;">Date</th>
+                            <th style="border: 1px solid #ddd; padding: 10px;">Time</th>
+                            <th style="border: 1px solid #ddd; padding: 10px;">Department</th>
+                            <th style="border: 1px solid #ddd; padding: 10px;">Status</th>
+                            <th style="border: 1px solid #ddd; padding: 10px;">Diagnosis</th>
+                            <th style="border: 1px solid #ddd; padding: 10px;">Treatment</th>
+                            <th style="border: 1px solid #ddd; padding: 10px;">Prescription</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 10px;">{{ appointment.date.strftime('%Y-%m-%d') }}</td>
+                            <td style="border: 1px solid #ddd; padding: 10px;">{{ appointment.time }}</td>
+                            <td style="border: 1px solid #ddd; padding: 10px;">{{ appointment.department.name if appointment.department else 'N/A' }}</td>
+                            <td style="border: 1px solid #ddd; padding: 10px;">{{ appointment.status }}</td>
+                            <td style="border: 1px solid #ddd; padding: 10px;">
+                                {% if appointment.notes %}
+                                    {{ appointment.notes }}
+                                {% else %}
+                                    No details recorded
+                                {% endif %}
+                            </td>
+                            <td style="border: 1px solid #ddd; padding: 10px;">-</td>
+                            <td style="border: 1px solid #ddd; padding: 10px;">-</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="text-align: center; padding: 20px;">No treatment history available</p>
+            {% endif %}
+
+            <div style="text-align:center; margin-top: 20px;">
+                <a href="{{ url_for('doctor_dashboard', doctor_id=session.get('doctor_id')) }}">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
