@@ -10,7 +10,7 @@
     <div class="dashboard-container">
         <h1>Admin Dashboard</h1>
 
-        <!-- Statistics Section -->
+       
         <div class="stats-container">
             <div class="stat-card">
                 <h3>Total Doctors</h3>
@@ -38,8 +38,7 @@
             </div>
         </div>
 
-        <!-- Rest of your HTML remains the same -->
-        <!-- Search Section -->
+       
         <section class="section-box">
             <h2>Search</h2>
             <form method="GET" action="{{ url_for('admin_search') }}" class="search-form">
@@ -48,7 +47,7 @@
             </form>
         </section>
 
-        <!-- Display Search Results if available -->
+       
         {% if search_results %}
         <section class="section-box">
             <h2>Search Results</h2>
@@ -75,7 +74,7 @@
         </section>
         {% endif %}
 
-        <!-- Registered Doctors Section -->
+       
         <section class="section-box">
             <h2>Registered Doctors</h2>
             <div class="list-container">
@@ -98,7 +97,7 @@
             </div>
         </section>
 
-        <!-- Registered Patients Section -->
+       
         <section class="section-box">
             <h2>Registered Patients</h2>
             <div class="list-container">
@@ -120,7 +119,7 @@
             </div>
         </section>
 
-        <!-- Departments Section -->
+       
         <section class="section-box">
             <h2>Departments</h2>
             <div class="list-container">
@@ -142,7 +141,7 @@
             </div>
         </section>
 
-        <!-- Upcoming Appointments Section -->
+        
         <section class="section-box">
             <h2>Upcoming Appointments</h2>
             {% if appointments %}
@@ -178,4 +177,5 @@
         </section>
     </div>
 </body>
+
 </html>
